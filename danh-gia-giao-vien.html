@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đánh Giá Giáo Viên - Công Tác Dự Giờ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --deep: #16213e;
+    --mid: #0f3460;
+    --accent: #e94560;
+    --gold: #f5a623;
+    --cream: #faf8f3;
+    --text: #2d2d2d;
+    --muted: #7a7a8c;
+    --border: #e2ddd5;
+    --green: #22c55e;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 24px rgba(26,26,46,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .logo-sub { font-size: 11px; color: #aaa; font-family: 'Be Vietnam Pro', sans-serif; font-weight: 300; letter-spacing: 1px; text-transform: uppercase; }
+
+  nav { display: flex; gap: 4px; }
+  nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active { background: rgba(255,255,255,0.10); color: #fff; }
+  nav a.active { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--mid) 60%, #1a3a6b 100%);
+    padding: 60px 32px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #fff;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: #b0c4de; font-size: 15px; max-width: 560px; margin: 0 auto 28px; line-height: 1.7; position: relative; }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { background: #c73352; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(233,69,96,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Be Vietnam Pro', sans-serif;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+  }
+  .stat-item {
+    padding: 18px 0;
+    text-align: center;
+    flex: 1;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 26px; font-weight: 700; color: var(--mid); font-family: 'Playfair Display', serif; }
+  .stat-label { font-size: 11.5px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* MAIN LAYOUT */
+  .main-container {
+    max-width: 1200px;
+    margin: 36px auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 28px;
+  }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+  .card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-header h3 { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .card-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .card-body { padding: 16px 20px; }
+
+  /* FILTER */
+  .filter-group { margin-bottom: 14px; }
+  .filter-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  select, input[type="text"], input[type="date"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    transition: border 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select:focus, input:focus { outline: none; border-color: var(--mid); background: #fff; }
+
+  /* QUICK STATS SIDEBAR */
+  .quick-stat { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0ede8; }
+  .quick-stat:last-child { border-bottom: none; padding-bottom: 0; }
+  .qs-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .qs-info { flex: 1; }
+  .qs-val { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .qs-name { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* MAIN CONTENT */
+  .content-area { display: flex; flex-direction: column; gap: 24px; }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: var(--shadow);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+  }
+  .tab-btn.active { background: var(--ink); color: #fff; }
+  .tab-btn:hover:not(.active) { background: #f0ede8; color: var(--ink); }
+
+  /* OBSERVATION LIST */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .section-title { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-yellow { background: #fef3c7; color: #d97706; }
+  .badge-red { background: #fee2e2; color: #b91c1c; }
+
+  .obs-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .obs-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--mid);
+    border-radius: 4px 0 0 4px;
+  }
+  .obs-card.status-completed::before { background: var(--green); }
+  .obs-card.status-pending::before { background: var(--gold); }
+  .obs-card.status-review::before { background: var(--accent); }
+  .obs-card:hover { box-shadow: 0 8px 30px rgba(26,26,46,0.12); transform: translateY(-1px); border-color: #c8c0b8; }
+
+  .obs-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .obs-teacher { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+  .teacher-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .teacher-dept { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .obs-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--muted); }
+  .obs-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* SCORE ROW */
+  .score-row { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .score-item {
+    flex: 1; min-width: 80px;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 9px 12px;
+    text-align: center;
+  }
+  .score-val { font-size: 20px; font-weight: 700; font-family: 'Playfair Display', serif; }
+  .score-name { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  .score-excellent { color: #15803d; }
+  .score-good { color: #1d4ed8; }
+  .score-average { color: #d97706; }
+  .score-weak { color: #b91c1c; }
+
+  .obs-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .btn-sm {
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    transition: all 0.2s;
+    border: 1.5px solid transparent;
+  }
+  .btn-view { background: var(--ink); color: #fff; }
+  .btn-view:hover { background: var(--mid); }
+  .btn-edit { background: transparent; border-color: var(--border); color: var(--text); }
+  .btn-edit:hover { border-color: var(--mid); color: var(--mid); }
+  .btn-approve { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+  .btn-approve:hover { background: #bbf7d0; }
+
+  /* FORM PANEL */
+  .form-panel { display: none; }
+  .form-panel.active { display: block; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label { font-size: 12px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: 0.6px; }
+
+  textarea {
+    width: 100%; padding: 10px 14px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-size: 13.5px; font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--text); background: var(--cream);
+    resize: vertical; min-height: 80px;
+    transition: border 0.2s;
+  }
+  textarea:focus { outline: none; border-color: var(--mid); background: #fff; }
+
+  /* CRITERIA SCORING */
+  .criteria-section { margin-top: 22px; }
+  .criteria-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .criteria-group { margin-bottom: 18px; }
+  .criteria-group-title {
+    font-size: 12px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 10px; padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .criterion-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 6px;
+    background: #faf8f3; border: 1px solid #f0ede8;
+    transition: background 0.15s;
+  }
+  .criterion-row:hover { background: #f5f1eb; }
+  .criterion-name { flex: 1; font-size: 13.5px; color: var(--text); }
+  .criterion-weight { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .score-btns { display: flex; gap: 4px; }
+  .score-btn {
+    width: 34px; height: 34px;
+    border-radius: 7px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-size: 12px; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    color: var(--muted);
+  }
+  .score-btn:hover { border-color: var(--mid); color: var(--mid); background: #f0f4ff; }
+  .score-btn.selected-4 { background: #15803d; border-color: #15803d; color: #fff; }
+  .score-btn.selected-3 { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+  .score-btn.selected-2 { background: #d97706; border-color: #d97706; color: #fff; }
+  .score-btn.selected-1 { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+
+  /* TOTAL SCORE */
+  .total-score-box {
+    background: linear-gradient(135deg, var(--ink), var(--mid));
+    border-radius: 12px; padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 20px; color: #fff;
+  }
+  .total-score-label { font-size: 14px; font-weight: 600; opacity: 0.85; }
+  .total-score-value { font-size: 42px; font-weight: 700; font-family: 'Playfair Display', serif; color: var(--gold); line-height: 1; }
+  .total-score-rank { font-size: 13px; opacity: 0.75; margin-top: 4px; }
+  .total-score-breakdown { display: flex; flex-direction: column; gap: 4px; text-align: right; }
+
+  /* LEGEND */
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* CHART AREA */
+  .chart-wrapper { height: 160px; display: flex; align-items: flex-end; gap: 8px; padding: 0 4px; }
+  .chart-bar-group { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 4px; }
+  .chart-bar {
+    width: 100%; border-radius: 5px 5px 0 0;
+    transition: height 0.5s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .chart-bar:hover::after {
+    content: attr(data-val);
+    position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff; font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+  }
+  .chart-label { font-size: 10px; color: var(--muted); text-align: center; }
+
+  /* SUBMIT ROW */
+  .submit-row { display: flex; gap: 12px; justify-content: flex-end; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+  .btn-save { background: var(--ink); color: #fff; padding: 11px 26px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Be Vietnam Pro', sans-serif; transition: all 0.2s; }
+  .btn-save:hover { background: var(--mid); }
+  .btn-cancel { background: transparent; border: 1.5px solid var(--border); color: var(--muted); padding: 11px 22px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'Be Vietnam Pro', sans-serif; transition: all 0.2s; }
+  .btn-cancel:hover { border-color: var(--muted); color: var(--text); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .main-container { grid-template-columns: 1fr; }
+    .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 28px; }
+    .stats-inner { flex-wrap: wrap; }
+    .stat-item { min-width: 45%; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .header-inner { padding: 0 16px; }
+    nav { display: none; }
+    .main-container { padding: 0 16px; }
+    .sidebar { grid-template-columns: 1fr; }
+    .hero { padding: 40px 16px 36px; }
+    .stats-bar { padding: 0 16px; }
+  }
+
+  /* ANIMATION */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .obs-card { animation: fadeInUp 0.35s ease both; }
+  .obs-card:nth-child(1) { animation-delay: 0.05s; }
+  .obs-card:nth-child(2) { animation-delay: 0.10s; }
+  .obs-card:nth-child(3) { animation-delay: 0.15s; }
+  .obs-card:nth-child(4) { animation-delay: 0.20s; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .notification {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--ink); color: #fff;
+    padding: 14px 22px; border-radius: 10px;
+    font-size: 13.5px; font-weight: 500;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.25);
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 999;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .notification.show { transform: translateY(0); opacity: 1; }
+  .notification .notif-icon { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">📋</div>
+      <div>
+        <div class="logo-text">EduObserve</div>
+        <div class="logo-sub">Hệ thống đánh giá dự giờ</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#" class="active">Tổng quan</a>
+      <a href="#">Lịch dự giờ</a>
+      <a href="#">Giáo viên</a>
+      <a href="#">Báo cáo</a>
+      <a href="#">Cài đặt</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Đánh Giá Giáo Viên<br><span>Qua Công Tác Dự Giờ</span></h1>
+  <p>Hệ thống đánh giá chuyên nghiệp giúp Ban giám hiệu và tổ trưởng chuyên môn theo dõi, ghi nhận và phân tích chất lượng giảng dạy một cách hiệu quả.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="switchToTab('form')">➕ Tạo phiếu dự giờ mới</button>
+    <button class="btn-outline" onclick="switchToTab('list')">📄 Xem danh sách</button>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num">48</div>
+      <div class="stat-label">Tổng số dự giờ</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Đang chờ duyệt</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">8.4</div>
+      <div class="stat-label">Điểm TB chung</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">23</div>
+      <div class="stat-label">Giáo viên được đánh giá</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">HK1</div>
+      <div class="stat-label">Học kỳ hiện tại</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- FILTER -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#e0e7ff">🔍</div>
+        <h3>Bộ lọc tìm kiếm</h3>
+      </div>
+      <div class="card-body">
+        <div class="filter-group">
+          <div class="filter-label">Học kỳ / Năm học</div>
+          <select>
+            <option>HK1 - 2024-2025</option>
+            <option>HK2 - 2024-2025</option>
+            <option>HK1 - 2023-2024</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Tổ chuyên môn</div>
+          <select>
+            <option>Tất cả tổ</option>
+            <option>Tổ Toán - Lý</option>
+            <option>Tổ Văn - Sử - Địa</option>
+            <option>Tổ Ngoại ngữ</option>
+            <option>Tổ Tự nhiên</option>
+            <option>Tổ Nghệ thuật - TDTT</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Trạng thái</div>
+          <select>
+            <option>Tất cả trạng thái</option>
+            <option>Đã hoàn thành</option>
+            <option>Chờ phê duyệt</option>
+            <option>Đang xử lý</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <div class="filter-label">Xếp loại</div>
+          <select>
+            <option>Tất cả xếp loại</option>
+            <option>Xuất sắc (≥ 9.0)</option>
+            <option>Tốt (7.5 – 8.9)</option>
+            <option>Khá (6.5 – 7.4)</option>
+            <option>Trung bình (&lt; 6.5)</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="width:100%; margin-top:4px">Áp dụng bộ lọc</button>
+      </div>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#fef3c7">📊</div>
+        <h3>Thống kê nhanh</h3>
+      </div>
+      <div class="card-body" style="padding:14px 20px">
+        <div class="quick-stat">
+          <div class="qs-icon" style="background:#dcfce7">🏆</div>
+          <div class="qs-info">
+            <div class="qs-val" style="color:#15803d">14</div>
+            <div class="qs-name">Xuất sắc</div>
+          </div>
+        </div>
+        <div class="quick-stat">
+          <div class="qs-icon" style="background:#dbeafe">👍</div>
+          <div class="qs-info">
+            <div class="qs-val" style="color:#1d4ed8">22</div>
+            <div class="qs-name">Tốt</div>
+          </div>
+        </div>
+        <div class="quick-stat">
+          <div class="qs-icon" style="background:#fef3c7">📚</div>
+          <div class="qs-info">
+            <div class="qs-val" style="color:#d97706">9</div>
+            <div class="qs-name">Khá</div>
+          </div>
+        </div>
+        <div class="quick-stat">
+          <div class="qs-icon" style="background:#fee2e2">⚠️</div>
+          <div class="qs-info">
+            <div class="qs-val" style="color:#b91c1c">3</div>
+            <div class="qs-name">Trung bình</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MINI CHART -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:#f3e8ff">📈</div>
+        <h3>Dự giờ theo tháng</h3>
+      </div>
+      <div class="card-body">
+        <div class="chart-wrapper">
+          <div class="chart-bar-group">
+            <div class="chart-bar" style="height:55px;background:#c7d2fe" data-val="5"></div>
+            <div class="chart-label">T9</div>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar" style="height:88px;background:#818cf8" data-val="8"></div>
+            <div class="chart-label">T10</div>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar" style="height:99px;background:#6366f1" data-val="9"></div>
+            <div class="chart-label">T11</div>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar" style="height:132px;background:#4f46e5" data-val="12"></div>
+            <div class="chart-label">T12</div>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar" style="height:77px;background:#818cf8" data-val="7"></div>
+            <div class="chart-label">T1</div>
+          </div>
+          <div class="chart-bar-group">
+            <div class="chart-bar" style="height:77px;background:#c7d2fe" data-val="7"></div>
+            <div class="chart-label">T2</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTENT AREA -->
+  <div class="content-area">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-list" onclick="switchTab('list')">📋 Danh sách dự giờ</button>
+      <button class="tab-btn" id="tab-form" onclick="switchTab('form')">✏️ Nhập phiếu đánh giá</button>
+      <button class="tab-btn" id="tab-report" onclick="switchTab('report')">📊 Báo cáo tổng hợp</button>
+    </div>
+
+    <!-- TAB: LIST -->
+    <div class="tab-content active" id="content-list">
+      <div class="card" style="padding:22px 24px">
+        <div class="section-header">
+          <div class="section-title">Danh sách phiếu dự giờ <span class="badge badge-blue" style="margin-left:8px">48 phiếu</span></div>
+          <button class="btn-sm btn-view" onclick="switchTab('form')">+ Thêm mới</button>
+        </div>
+
+        <!-- Card 1 -->
+        <div class="obs-card status-completed">
+          <div class="obs-top">
+            <div class="obs-teacher">
+              <div class="avatar" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">NT</div>
+              <div>
+                <div class="teacher-name">Nguyễn Thị Thu Hà</div>
+                <div class="teacher-dept">Toán học · Lớp 11A3 · Đại số và Giải tích</div>
+              </div>
+            </div>
+            <span class="badge badge-green">✓ Hoàn thành</span>
+          </div>
+          <div class="obs-meta">
+            <span>📅 15/11/2024</span>
+            <span>🕐 Tiết 3 (08:55 – 09:40)</span>
+            <span>👁 Người dự: Nguyễn Văn Hiệu Trưởng</span>
+            <span>🏫 Phòng 201</span>
+          </div>
+          <div class="score-row">
+            <div class="score-item"><div class="score-val score-excellent">9.5</div><div class="score-name">Chuẩn bị bài</div></div>
+            <div class="score-item"><div class="score-val score-excellent">9.2</div><div class="score-name">Tổ chức dạy</div></div>
+            <div class="score-item"><div class="score-val score-good">8.8</div><div class="score-name">Phương pháp</div></div>
+            <div class="score-item"><div class="score-val score-excellent">9.0</div><div class="score-name">Kiến thức</div></div>
+            <div class="score-item"><div class="score-val score-excellent" style="font-size:24px">9.1</div><div class="score-name">⭐ Tổng điểm</div></div>
+          </div>
+          <div class="obs-actions">
+            <button class="btn-sm btn-view">Xem chi tiết</button>
+            <button class="btn-sm btn-edit">Chỉnh sửa</button>
+            <button class="btn-sm btn-approve">In phiếu</button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="obs-card status-pending">
+          <div class="obs-top">
+            <div class="obs-teacher">
+              <div class="avatar" style="background:linear-gradient(135deg,#f97316,#ef4444)">TM</div>
+              <div>
+                <div class="teacher-name">Trần Minh Quang</div>
+                <div class="teacher-dept">Vật lý · Lớp 12B1 · Điện từ học</div>
+              </div>
+            </div>
+            <span class="badge badge-yellow">⏳ Chờ duyệt</span>
+          </div>
+          <div class="obs-meta">
+            <span>📅 18/11/2024</span>
+            <span>🕐 Tiết 5 (10:30 – 11:15)</span>
+            <span>👁 Người dự: Lê Thị Tổ Trưởng</span>
+            <span>🏫 Phòng 305</span>
+          </div>
+          <div class="score-row">
+            <div class="score-item"><div class="score-val score-good">8.0</div><div class="score-name">Chuẩn bị bài</div></div>
+            <div class="score-item"><div class="score-val score-good">7.8</div><div class="score-name">Tổ chức dạy</div></div>
+            <div class="score-item"><div class="score-val score-average">7.2</div><div class="score-name">Phương pháp</div></div>
+            <div class="score-item"><div class="score-val score-good">8.5</div><div class="score-name">Kiến thức</div></div>
+            <div class="score-item"><div class="score-val score-good" style="font-size:24px">7.9</div><div class="score-name">⭐ Tổng điểm</div></div>
+          </div>
+          <div class="obs-actions">
+            <button class="btn-sm btn-view">Xem chi tiết</button>
+            <button class="btn-sm btn-edit">Chỉnh sửa</button>
+            <button class="btn-sm btn-approve">✓ Phê duyệt</button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="obs-card status-completed">
+          <div class="obs-top">
+            <div class="obs-teacher">
+              <div class="avatar" style="background:linear-gradient(135deg,#10b981,#059669)">PL</div>
+              <div>
+                <div class="teacher-name">Phạm Lan Anh</div>
+                <div class="teacher-dept">Ngữ văn · Lớp 10C2 · Văn học hiện đại</div>
+              </div>
+            </div>
+            <span class="badge badge-green">✓ Hoàn thành</span>
+          </div>
+          <div class="obs-meta">
+            <span>📅 20/11/2024</span>
+            <span>🕐 Tiết 1 (07:15 – 08:00)</span>
+            <span>👁 Người dự: Phó Hiệu Trưởng</span>
+            <span>🏫 Phòng 104</span>
+          </div>
+          <div class="score-row">
+            <div class="score-item"><div class="score-val score-excellent">9.8</div><div class="score-name">Chuẩn bị bài</div></div>
+            <div class="score-item"><div class="score-val score-excellent">9.5</div><div class="score-name">Tổ chức dạy</div></div>
+            <div class="score-item"><div class="score-val score-excellent">9.6</div><div class="score-name">Phương pháp</div></div>
+            <div class="score-item"><div class="score-val score-excellent">9.7</div><div class="score-name">Kiến thức</div></div>
+            <div class="score-item"><div class="score-val score-excellent" style="font-size:24px">9.7</div><div class="score-name">⭐ Tổng điểm</div></div>
+          </div>
+          <div class="obs-actions">
+            <button class="btn-sm btn-view">Xem chi tiết</button>
+            <button class="btn-sm btn-edit">Chỉnh sửa</button>
+            <button class="btn-sm btn-approve">In phiếu</button>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="obs-card status-review">
+          <div class="obs-top">
+            <div class="obs-teacher">
+              <div class="avatar" style="background:linear-gradient(135deg,#e94560,#c2185b)">HV</div>
+              <div>
+                <div class="teacher-name">Hoàng Văn Bình</div>
+                <div class="teacher-dept">Tiếng Anh · Lớp 9A1 · Grammar &amp; Communication</div>
+              </div>
+            </div>
+            <span class="badge badge-red">🔄 Cần bổ sung</span>
+          </div>
+          <div class="obs-meta">
+            <span>📅 22/11/2024</span>
+            <span>🕐 Tiết 4 (09:40 – 10:25)</span>
+            <span>👁 Người dự: Tổ Trưởng Ngoại ngữ</span>
+            <span>🏫 Phòng 208</span>
+          </div>
+          <div class="score-row">
+            <div class="score-item"><div class="score-val score-average">6.5</div><div class="score-name">Chuẩn bị bài</div></div>
+            <div class="score-item"><div class="score-val score-average">6.8</div><div class="score-name">Tổ chức dạy</div></div>
+            <div class="score-item"><div class="score-val score-weak">5.9</div><div class="score-name">Phương pháp</div></div>
+            <div class="score-item"><div class="score-val score-average">7.0</div><div class="score-name">Kiến thức</div></div>
+            <div class="score-item"><div class="score-val score-average" style="font-size:24px">6.6</div><div class="score-name">⭐ Tổng điểm</div></div>
+          </div>
+          <div class="obs-actions">
+            <button class="btn-sm btn-view">Xem chi tiết</button>
+            <button class="btn-sm btn-edit">Bổ sung nhận xét</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB: FORM -->
+    <div class="tab-content" id="content-form">
+      <div class="card" style="padding:26px 28px">
+        <div class="section-header" style="margin-bottom:22px">
+          <div class="section-title">📝 Phiếu đánh giá dự giờ</div>
+          <span class="badge badge-blue">Mẫu PĐG-01</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Họ và tên giáo viên *</label>
+            <input type="text" placeholder="Nhập tên giáo viên...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tổ chuyên môn *</label>
+            <select>
+              <option value="">-- Chọn tổ --</option>
+              <option>Tổ Toán - Lý</option>
+              <option>Tổ Văn - Sử - Địa</option>
+              <option>Tổ Ngoại ngữ</option>
+              <option>Tổ Tự nhiên</option>
+              <option>Tổ Nghệ thuật - TDTT</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Môn học *</label>
+            <input type="text" placeholder="VD: Toán, Văn, Lý...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lớp dạy *</label>
+            <input type="text" placeholder="VD: 10A1, 11B2...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tên bài dạy *</label>
+            <input type="text" placeholder="Tên bài học / chủ đề...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ngày dự giờ *</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tiết học</label>
+            <select>
+              <option>Tiết 1 (07:15 – 08:00)</option>
+              <option>Tiết 2 (08:05 – 08:50)</option>
+              <option>Tiết 3 (08:55 – 09:40)</option>
+              <option>Tiết 4 (09:45 – 10:30)</option>
+              <option>Tiết 5 (10:35 – 11:20)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phòng học</label>
+            <input type="text" placeholder="VD: Phòng 201...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Người dự giờ</label>
+            <input type="text" placeholder="Họ tên người đánh giá...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Chức vụ người dự</label>
+            <select>
+              <option>Hiệu trưởng</option>
+              <option>Phó Hiệu trưởng</option>
+              <option>Tổ trưởng chuyên môn</option>
+              <option>Tổ phó chuyên môn</option>
+              <option>Giáo viên dự giờ</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Sĩ số lớp / số học sinh có mặt</label>
+            <input type="text" placeholder="VD: 35/35 học sinh">
+          </div>
+        </div>
+
+        <!-- CRITERIA -->
+        <div class="criteria-section">
+          <div class="criteria-title">⚖️ Tiêu chí đánh giá <span style="font-size:12px;color:var(--muted);font-weight:400">(4: Xuất sắc &nbsp;3: Tốt &nbsp;2: Khá &nbsp;1: Trung bình)</span></div>
+
+          <div class="criteria-group">
+            <div class="criteria-group-title">I. Chuẩn bị bài dạy (25%)</div>
+            <div class="criterion-row">
+              <div class="criterion-name">1.1 Kế hoạch bài dạy rõ ràng, đúng chuẩn kiến thức kỹ năng</div>
+              <div class="criterion-weight">Hệ số 2</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+            <div class="criterion-row">
+              <div class="criterion-name">1.2 Đồ dùng dạy học, phương tiện hỗ trợ phù hợp, hiệu quả</div>
+              <div class="criterion-weight">Hệ số 1</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+            <div class="criterion-row">
+              <div class="criterion-name">1.3 Xác định mục tiêu bài học cụ thể, phù hợp đối tượng học sinh</div>
+              <div class="criterion-weight">Hệ số 1</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="criteria-group">
+            <div class="criteria-group-title">II. Tổ chức và quản lý lớp học (25%)</div>
+            <div class="criterion-row">
+              <div class="criterion-name">2.1 Tổ chức các hoạt động học tập khoa học, logic, có hiệu quả</div>
+              <div class="criterion-weight">Hệ số 2</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+            <div class="criterion-row">
+              <div class="criterion-name">2.2 Quản lý lớp học tốt, tạo môi trường học tích cực</div>
+              <div class="criterion-weight">Hệ số 1</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+            <div class="criterion-row">
+              <div class="criterion-name">2.3 Phân bố thời gian hợp lý cho từng phần bài học</div>
+              <div class="criterion-weight">Hệ số 1</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="criteria-group">
+            <div class="criteria-group-title">III. Phương pháp giảng dạy (30%)</div>
+            <div class="criterion-row">
+              <div class="criterion-name">3.1 Phương pháp dạy học tích cực, phát huy tính chủ động học sinh</div>
+              <div class="criterion-weight">Hệ số 3</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+            <div class="criterion-row">
+              <div class="criterion-name">3.2 Giao tiếp sư phạm: ngôn ngữ rõ ràng, giọng nói truyền cảm</div>
+              <div class="criterion-weight">Hệ số 2</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+            <div class="criterion-row">
+              <div class="criterion-name">3.3 Ứng dụng CNTT và thiết bị dạy học hiện đại phù hợp, hiệu quả</div>
+              <div class="criterion-weight">Hệ số 1</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="criteria-group">
+            <div class="criteria-group-title">IV. Nội dung và kiến thức (20%)</div>
+            <div class="criterion-row">
+              <div class="criterion-name">4.1 Kiến thức chính xác, sâu rộng, đúng chuẩn chương trình</div>
+              <div class="criterion-weight">Hệ số 2</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+            <div class="criterion-row">
+              <div class="criterion-name">4.2 Liên hệ thực tiễn, mở rộng kiến thức sinh động, hấp dẫn</div>
+              <div class="criterion-weight">Hệ số 1</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+            <div class="criterion-row">
+              <div class="criterion-name">4.3 Kiểm tra đánh giá, củng cố bài phù hợp, đạt hiệu quả</div>
+              <div class="criterion-weight">Hệ số 1</div>
+              <div class="score-btns">
+                <button class="score-btn" onclick="selectScore(this,4)">4</button>
+                <button class="score-btn" onclick="selectScore(this,3)">3</button>
+                <button class="score-btn" onclick="selectScore(this,2)">2</button>
+                <button class="score-btn" onclick="selectScore(this,1)">1</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="total-score-box">
+          <div>
+            <div class="total-score-label">Tổng điểm đánh giá</div>
+            <div class="total-score-value" id="totalScoreDisplay">—</div>
+            <div class="total-score-rank" id="totalRankDisplay">Chưa có điểm</div>
+          </div>
+          <div class="total-score-breakdown">
+            <div style="font-size:12px;opacity:0.7;margin-bottom:6px">THANG ĐIỂM XẾP LOẠI</div>
+            <div style="font-size:12px;color:#4ade80">🟢 Xuất sắc: 9.0 – 10</div>
+            <div style="font-size:12px;color:#93c5fd">🔵 Tốt: 7.5 – 8.9</div>
+            <div style="font-size:12px;color:#fcd34d">🟡 Khá: 6.5 – 7.4</div>
+            <div style="font-size:12px;color:#fca5a5">🔴 Trung bình: &lt; 6.5</div>
+          </div>
+        </div>
+
+        <!-- REMARKS -->
+        <div class="form-grid" style="margin-top:20px">
+          <div class="form-group full">
+            <label class="form-label">Nhận xét ưu điểm</label>
+            <textarea placeholder="Nêu những điểm mạnh, ưu điểm nổi bật trong tiết dạy..."></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Nhận xét hạn chế & hướng cải thiện</label>
+            <textarea placeholder="Những điểm cần cải thiện, đề xuất góp ý cụ thể..."></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Kết luận & kiến nghị</label>
+            <textarea style="min-height:60px" placeholder="Kết luận chung, đề nghị khen thưởng hoặc bồi dưỡng..."></textarea>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button class="btn-cancel" onclick="switchTab('list')">Hủy</button>
+          <button class="btn-sm btn-edit" style="padding:11px 22px">💾 Lưu nháp</button>
+          <button class="btn-save" onclick="submitForm()">✓ Hoàn thành & Lưu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: REPORT -->
+    <div class="tab-content" id="content-report">
+      <div class="card" style="padding:26px 28px">
+        <div class="section-title" style="margin-bottom:20px">📊 Báo cáo tổng hợp – HK1 năm học 2024–2025</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:18px">
+            <div style="font-size:12px;color:#15803d;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Điểm trung bình toàn trường</div>
+            <div style="font-size:40px;font-weight:700;color:#15803d;font-family:'Playfair Display',serif">8.42</div>
+            <div style="font-size:12px;color:#16a34a;margin-top:4px">▲ +0.31 so với HK2 năm trước</div>
+          </div>
+          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:18px">
+            <div style="font-size:12px;color:#1d4ed8;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px">Tỷ lệ xếp loại Tốt trở lên</div>
+            <div style="font-size:40px;font-weight:700;color:#1d4ed8;font-family:'Playfair Display',serif">75%</div>
+            <div style="font-size:12px;color:#2563eb;margin-top:4px">36/48 tiết dạy được đánh giá</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px">
+          <div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:12px">Thống kê theo tổ chuyên môn</div>
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead>
+              <tr style="background:var(--ink);color:#fff">
+                <th style="padding:10px 14px;text-align:left;border-radius:8px 0 0 0">Tổ chuyên môn</th>
+                <th style="padding:10px 14px;text-align:center">Số tiết dự</th>
+                <th style="padding:10px 14px;text-align:center">ĐTB</th>
+                <th style="padding:10px 14px;text-align:center">Xuất sắc</th>
+                <th style="padding:10px 14px;text-align:center">Tốt</th>
+                <th style="padding:10px 14px;text-align:center;border-radius:0 8px 0 0">Xếp hạng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:10px 14px;font-weight:600">Tổ Văn - Sử - Địa</td>
+                <td style="padding:10px 14px;text-align:center">11</td>
+                <td style="padding:10px 14px;text-align:center;font-weight:700;color:#15803d">8.9</td>
+                <td style="padding:10px 14px;text-align:center"><span class="badge badge-green">5</span></td>
+                <td style="padding:10px 14px;text-align:center">4</td>
+                <td style="padding:10px 14px;text-align:center">🥇 1</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);background:#faf8f3">
+                <td style="padding:10px 14px;font-weight:600">Tổ Toán - Lý</td>
+                <td style="padding:10px 14px;text-align:center">14</td>
+                <td style="padding:10px 14px;text-align:center;font-weight:700;color:#1d4ed8">8.5</td>
+                <td style="padding:10px 14px;text-align:center"><span class="badge badge-green">4</span></td>
+                <td style="padding:10px 14px;text-align:center">7</td>
+                <td style="padding:10px 14px;text-align:center">🥈 2</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:10px 14px;font-weight:600">Tổ Tự nhiên</td>
+                <td style="padding:10px 14px;text-align:center">10</td>
+                <td style="padding:10px 14px;text-align:center;font-weight:700;color:#1d4ed8">8.1</td>
+                <td style="padding:10px 14px;text-align:center"><span class="badge badge-green">3</span></td>
+                <td style="padding:10px 14px;text-align:center">5</td>
+                <td style="padding:10px 14px;text-align:center">🥉 3</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);background:#faf8f3">
+                <td style="padding:10px 14px;font-weight:600">Tổ Ngoại ngữ</td>
+                <td style="padding:10px 14px;text-align:center">8</td>
+                <td style="padding:10px 14px;text-align:center;font-weight:700;color:#d97706">7.6</td>
+                <td style="padding:10px 14px;text-align:center"><span class="badge badge-blue">2</span></td>
+                <td style="padding:10px 14px;text-align:center">3</td>
+                <td style="padding:10px 14px;text-align:center">4</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 14px;font-weight:600">Tổ Nghệ thuật - TDTT</td>
+                <td style="padding:10px 14px;text-align:center">5</td>
+                <td style="padding:10px 14px;text-align:center;font-weight:700;color:#d97706">7.2</td>
+                <td style="padding:10px 14px;text-align:center"><span class="badge badge-yellow">0</span></td>
+                <td style="padding:10px 14px;text-align:center">3</td>
+                <td style="padding:10px 14px;text-align:center">5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="submit-row" style="padding-top:16px">
+          <button class="btn-sm btn-edit" style="padding:11px 22px">📥 Xuất Excel</button>
+          <button class="btn-save">🖨 In báo cáo</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <span class="notif-icon">✅</span>
+  <span id="notifMsg">Đã lưu phiếu đánh giá thành công!</span>
+</div>
+
+<script>
+  let scores = {};
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.getElementById('content-' + tab).classList.add('active');
+  }
+
+  function switchToTab(tab) {
+    switchTab(tab);
+    document.getElementById('content-' + tab).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectScore(btn, val) {
+    const row = btn.closest('.criterion-row');
+    const btns = row.querySelectorAll('.score-btn');
+    btns.forEach(b => { b.className = 'score-btn'; });
+    btn.classList.add('selected-' + val);
+    const idx = Array.from(document.querySelectorAll('.criterion-row')).indexOf(row);
+    scores[idx] = val;
+    updateTotal();
+  }
+
+  function updateTotal() {
+    const vals = Object.values(scores);
+    if (vals.length === 0) return;
+    const avg = vals.reduce((a,b)=>a+b,0) / vals.length;
+    const scaled = (avg / 4) * 10;
+    const display = document.getElementById('totalScoreDisplay');
+    const rank = document.getElementById('totalRankDisplay');
+    display.textContent = scaled.toFixed(1);
+    if (scaled >= 9) { display.style.color='#4ade80'; rank.textContent = '🏆 Xếp loại: Xuất sắc'; }
+    else if (scaled >= 7.5) { display.style.color='#93c5fd'; rank.textContent = '👍 Xếp loại: Tốt'; }
+    else if (scaled >= 6.5) { display.style.color='#fcd34d'; rank.textContent = '📚 Xếp loại: Khá'; }
+    else { display.style.color='#fca5a5'; rank.textContent = '⚠️ Xếp loại: Trung bình'; }
+  }
+
+  function submitForm() {
+    showNotif('✅ Đã lưu phiếu đánh giá thành công!');
+    setTimeout(() => switchTab('list'), 1200);
+  }
+
+  function showNotif(msg) {
+    const n = document.getElementById('notification');
+    document.getElementById('notifMsg').textContent = msg;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>
